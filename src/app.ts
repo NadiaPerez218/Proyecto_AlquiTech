@@ -12,6 +12,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Ruta de comprobación para Render
+app.get('/', (req, res) => {
+    res.json({ status: 'ok', message: 'API AlquiTech funcionando' });
+});
+
 // Rutas de la API
 app.use('/api/usuarios', usuarioRoutes);
 app.use('/api/inmuebles', inmuebleRoutes);
