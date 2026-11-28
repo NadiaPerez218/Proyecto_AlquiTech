@@ -33,6 +33,7 @@ Cada versión vive en su propia carpeta, para conservar el historial de cómo ha
 | [`v0.6`](v0.6) | Añade las pantallas del propietario: contratos, pagos, incidencias y mensajes. |
 | [`v0.7`](v0.7) | Frontend completo: detalles de incidencia y contrato, editar inmueble, solicitudes de alquiler con solvencia en estrellas, ¿Cómo funciona?, páginas legales y contacto, recuperar contraseña, justificantes, confirmar pagos y perfil con menú y foto. |
 | [`v0.8`](v0.8) | Correcciones de la fase de testeo: la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil. |
+| [`v0.9`](v0.9) | Preparación para el despliegue: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página. |
 
 ### Estructura de cada versión
 
@@ -42,14 +43,15 @@ vX.X/
 ├── CSS/     Hoja de estilos
 ├── JS/      Scripts (menú, validación de formularios, filtros)
 ├── IMG/     Logo, iconos y fotografías
+├── 404.html Página de error para direcciones que no existen (desde la v0.9)
 └── README.md
 ```
 
 ---
 
-## Páginas de la versión actual (v0.8)
+## Páginas de la versión actual (v0.9)
 
-La v0.8 tiene las mismas páginas que la v0.7, con las correcciones de la fase de testeo.
+La v0.9 tiene las mismas páginas que la v0.7 y la v0.8. Añade el carrusel de fotos en el detalle de inmueble, el aviso de proyecto académico al entrar y la página de error `404.html`.
 
 **Parte pública**
 
@@ -57,7 +59,7 @@ La v0.8 tiene las mismas páginas que la v0.7, con las correcciones de la fase d
 - **Registro** (`registro.html`): alta de propietario o inquilino con validación.
 - **Iniciar sesión** (`login.html`): acceso con correo y contraseña.
 - **Inmuebles** (`inmuebles.html`): catálogo con filtros por ciudad y precio.
-- **Detalle de inmueble** (`detalle-inmueble.html`), nueva en la v0.2.
+- **Detalle de inmueble** (`detalle-inmueble.html`), nueva en la v0.2, con carrusel de fotos desde la v0.9.
 - **¿Cómo funciona?** (`como-funciona.html`), nueva en la v0.7.
 - **Contacto** (`contacto.html`), nueva en la v0.7.
 - **Aviso legal** (`aviso-legal.html`), nueva en la v0.7.
@@ -94,7 +96,7 @@ La v0.8 tiene las mismas páginas que la v0.7, con las correcciones de la fase d
 
 ## Tecnologías
 
-**Frontend (v0.8):** HTML5, CSS3 y JavaScript sin librerías. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`.
+**Frontend (v0.9):** HTML5, CSS3 y JavaScript sin librerías. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
 
 **Previstas para la siguiente fase:** base de datos MySQL, con autenticación segura.
 
@@ -118,5 +120,6 @@ No hace falta instalar nada.
 - [x] Pantallas del propietario: contratos, pagos, incidencias y mensajes (v0.6)
 - [x] Frontend completo: detalles, solicitudes con solvencia, páginas legales y contacto, perfil de usuario (v0.7)
 - [x] Fase de testeo del frontend: banco de pruebas y corrección de las incidencias encontradas (v0.8)
+- [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
 - [ ] Conexión con el backend y la base de datos
 - [ ] Despliegue
