@@ -1,24 +1,23 @@
-
 import express from 'express';
 import cors from 'cors';
-import inmuebleRoutes from './routes/inmuebleRoutes';
-import userRoutes from './routes/userRoutes';
+import dotenv from 'dotenv';
+import usuarioRoutes from './routes/usuario.routes';
+import inmuebleRoutes from './routes/inmueble.routes';
+import { loginUsuario } from './controllers/usuario.controller';
+
+dotenv.config();
 
 const app = express();
-
-//Habilitamos CORS, para que el fronted(en otro puerto o dominio) pueda pedir datos
 
 app.use(cors());
 app.use(express.json());
 
-// Activamos endpoint
+// Rutas de la API
+app.use('/api/usuarios', usuarioRoutes);
+app.use('/api/inmuebles', inmuebleRoutes);
+app.post('/api/login', loginUsuario);
 
-app.use ('/api/inmuebles', inmuebleRoutes);
-app.use('/api/usuarios', userRoutes);
-
-const PORT =3000;
-app.listen(PORT, () => { 
-	console.log('Servidor backend corriendo en el puerto $PORT');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Servidor backend corriendo en el puerto ${PORT}`);
 });
-
-
