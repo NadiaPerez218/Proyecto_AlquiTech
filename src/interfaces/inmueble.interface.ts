@@ -2,7 +2,7 @@
 export interface Inmueble {
         id?: number;
         propietarioId: number;
-        titulo: sting;
+        titulo: string;
         ciudad: string;
         habitaciones: number;
         banos: number;

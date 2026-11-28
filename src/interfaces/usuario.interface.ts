@@ -1,7 +1,7 @@
 export interface Usuario {
 	id?: number;
 	nombre: string;
-	apellidos: sting;
+	apellidos: string;
 	email: string;
 	telefono: string;
 	dni: string;
