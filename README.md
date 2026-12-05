@@ -34,6 +34,7 @@ Cada versión vive en su propia carpeta, para conservar el historial de cómo ha
 | [`v0.7`](v0.7) | Frontend completo: detalles de incidencia y contrato, editar inmueble, solicitudes de alquiler con solvencia en estrellas, ¿Cómo funciona?, páginas legales y contacto, recuperar contraseña, justificantes, confirmar pagos y perfil con menú y foto. |
 | [`v0.8`](v0.8) | Correcciones de la fase de testeo: la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil. |
 | [`v0.9`](v0.9) | Preparación para el despliegue: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página. |
+| [`v1.0`](v1.0) | Versión para el despliegue: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
 
 ### Estructura de cada versión
 
@@ -49,9 +50,9 @@ vX.X/
 
 ---
 
-## Páginas de la versión actual (v0.9)
+## Páginas de la versión actual (v1.0)
 
-La v0.9 tiene las mismas páginas que la v0.7 y la v0.8. Añade el carrusel de fotos en el detalle de inmueble, el aviso de proyecto académico al entrar y la página de error `404.html`.
+La v1.0 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). Sus datos de prueba son los mismos que los de la base de datos: el propietario Carlos Mendoza Ruiz, la inquilina Lucía Fernández Gómez y los 4 pisos de Madrid, Barcelona, Valencia y Sevilla.
 
 **Parte pública**
 
@@ -96,7 +97,7 @@ La v0.9 tiene las mismas páginas que la v0.7 y la v0.8. Añade el carrusel de f
 
 ## Tecnologías
 
-**Frontend (v0.9):** HTML5, CSS3 y JavaScript sin librerías. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
+**Frontend (v1.0):** HTML5, CSS3 y JavaScript sin librerías. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
 
 **Previstas para la siguiente fase:** base de datos MySQL, con autenticación segura.
 
@@ -121,5 +122,6 @@ No hace falta instalar nada.
 - [x] Frontend completo: detalles, solicitudes con solvencia, páginas legales y contacto, perfil de usuario (v0.7)
 - [x] Fase de testeo del frontend: banco de pruebas y corrección de las incidencias encontradas (v0.8)
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
+- [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
 - [ ] Conexión con el backend y la base de datos
 - [ ] Despliegue
