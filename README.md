@@ -125,5 +125,4 @@ No hace falta instalar nada.
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
 - [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
 - [x] Conexión con el backend: catálogo, registro, inicio de sesión y publicar inmueble (v1.1)
-- [ ] Conexión con el backend del resto de pantallas
-- [ ] Despliegue
+- [x] Despliegue
