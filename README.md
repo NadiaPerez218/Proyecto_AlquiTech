@@ -4,7 +4,7 @@ Aplicación web para la gestión del alquiler de inmuebles entre **propietarios*
 
 Proyecto intermodular de 2 Aplicaciones Web (DAW) · Grupo 2 – AlquiTech.
 
-Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las versiones anteriores (`v0.0` a `v0.9`) se conservan en la rama `Producción`, donde se van subiendo los cambios conforme se desarrolla el proyecto.
+Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las versiones anteriores (`v0.0` a `v1.0`) se conservan en la rama `Producción`, donde se van subiendo los cambios conforme se desarrolla el proyecto.
 
 ---
 
@@ -18,24 +18,25 @@ Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las
 
 ---
 
-## Versión actual: v1.0
+## Versión actual: v1.1
 
-La carpeta [`v1.0`](v1.0) contiene el **frontend completo** de la web, preparado para el despliegue: parte pública, pantallas del propietario y del inquilino, solicitudes de alquiler con sistema de solvencia (scoring) en estrellas, páginas legales y de contacto, y perfil de usuario con menú en la cabecera y foto de perfil.
+La carpeta [`v1.1`](v1.1) contiene el **frontend completo** de la web, preparado para el despliegue: parte pública, pantallas del propietario y del inquilino, solicitudes de alquiler con sistema de solvencia (scoring) en estrellas, páginas legales y de contacto, y perfil de usuario con menú en la cabecera y foto de perfil.
 
 Respecto a la v0.7, incluye:
 - **v0.8**: las correcciones de la fase de testeo (la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil).
 - **v0.9**: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página.
 - **v1.0**: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) son los mismos que los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales.
+- **v1.1**: primera conexión con el backend. El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" usan la API de Render. La sesión del usuario sale en la cabecera, las cuentas nuevas ven los paneles vacíos y se quita la caja de demo.
 
-Solo falta la conexión con el backend.
+El resto de los paneles (contratos, pagos, incidencias, solicitudes y mensajes) usan los datos de prueba de la base de datos.
 
 ### Estructura
 
 ```
-v1.0/
+v1.1/
 ├── HTML/    Páginas de la web
 ├── CSS/     Hoja de estilos
-├── JS/      Scripts (menú, validación de formularios, filtros, carrusel y aviso)
+├── JS/      Scripts (conexión con la API, menú, validación de formularios, filtros, carrusel y aviso)
 ├── IMG/     Logo, iconos y fotografías
 ├── 404.html Página de error para direcciones que no existen
 └── README.md
@@ -90,22 +91,23 @@ Cada versión nueva se añade en su propia carpeta en la rama `Producción`. Cua
 | `v0.8` | Correcciones de la fase de testeo: la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil. |
 | `v0.9` | Preparación para el despliegue: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página. |
 | `v1.0` | Versión para el despliegue: los datos de prueba coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
+| `v1.1` | Primera conexión con el backend: el catálogo, el registro, el inicio de sesión y publicar inmueble usan la API de Render. Sesión del usuario en la cabecera, paneles vacíos para las cuentas nuevas y se quita la caja de demo. |
 
 ---
 
 ## Tecnologías
 
-**Frontend:** HTML5, CSS3 y JavaScript sin librerías. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
+**Frontend:** HTML5, CSS3 y JavaScript sin librerías. Se conecta con la API con `fetch`, y la sesión del usuario se guarda en el navegador con `localStorage`. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
 
-**Previstas para la siguiente fase:** base de datos MySQL, con autenticación segura.
+**Backend:** API REST con Node.js, Express y TypeScript, desplegada en Render, y base de datos MySQL en Aiven.
 
 ---
 
 ## Cómo ver la web
 
 1. Descargar o clonar el repositorio.
-2. Abrir en el navegador el archivo `v1.0/HTML/index.html`. Lo mejor es abrir la carpeta `v1.0` con un servidor local (por ejemplo, Live Server de VS Code); con doble clic también funciona, salvo la página 404.
-3. Para entrar a los paneles sin iniciar sesión, usar la caja "Vistas de demo" (abajo a la derecha).
+2. Abrir en el navegador el archivo `v1.1/HTML/index.html`. Lo mejor es abrir la carpeta `v1.1` con un servidor local (por ejemplo, Live Server de VS Code); con doble clic también funciona, salvo la página 404.
+3. Para entrar a los paneles, iniciar sesión con un usuario de prueba de la base de datos (propietario@alquitech.es o inquilino@alquitech.es) o crear una cuenta nueva desde "Registrarse".
 
 No hace falta instalar nada.
 
@@ -121,5 +123,5 @@ No hace falta instalar nada.
 - [x] Fase de testeo del frontend: banco de pruebas y corrección de las incidencias encontradas (v0.8)
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
 - [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
-- [ ] Conexión con el backend y la base de datos
-- [ ] Despliegue
+- [x] Conexión con el backend: catálogo, registro, inicio de sesión y publicar inmueble (v1.1)
+- [x] Despliegue

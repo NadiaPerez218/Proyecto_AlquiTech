@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ====================================================================
+     PANEL DEL PROPIETARIO (dashboard-propietario.html)
+
+     BLOQUES:
+     1. Cabecera (logo, menú, saludo y menú de perfil)
+     2. Contenido principal
+        2.1 Tarjetas de resumen
+        2.2 Solicitudes pendientes
+        2.3 Mis inmuebles
+        2.4 Últimos pagos
+        2.5 Últimas incidencias
+        2.6 Mensajes recientes
+     3. Pie de página
+     ==================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlquiTech – Dashboard Propietario</title>
+  <meta name="description" content="Panel del propietario en AlquiTech: resumen de inmuebles, contratos activos, pagos pendientes, incidencias abiertas y mensajes.">
+  <link rel="icon" type="image/png" href="../IMG/favicon.png">
+  <link rel="apple-touch-icon" href="../IMG/apple-touch-icon.png">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+  <!-- ==================== 1. CABECERA ==================== -->
+  <header>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-propietario.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú -->
+      <nav>
+        <a class="activo" href="dashboard-propietario.html">Inicio</a>
+        <a href="mis-inmuebles.html">Mis inmuebles</a>
+        <a href="contratos-propietario.html">Contratos</a>
+        <a href="pagos-propietario.html">Pagos</a>
+        <a href="incidencias-propietario.html">Incidencias</a>
+        <a href="mensajes-propietario.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Carlos</strong></span>
+        <div class="menu-perfil" data-rol="propietario">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="CM" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">CM</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Carlos Mendoza Ruiz</strong>
+              <span id="submenu-email">propietario@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de propietario</span>
+            </div>
+            <a href="perfil-propietario.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. CONTENIDO PRINCIPAL ==================== -->
+  <main class="contenedor dashboard" id="dashboard-propietario">
+
+    <h1>Panel del propietario</h1>
+
+    <!-- 2.1 TARJETAS DE RESUMEN -->
+    <section class="resumen">
+
+      <div class="tarjeta-resumen">
+        <h3>Inmuebles</h3>
+        <p class="cifra" id="cifra-inmuebles">4</p>
+        <p class="descripcion">inmuebles publicados</p>
+      </div>
+
+      <div class="tarjeta-resumen">
+        <h3>Contratos activos</h3>
+        <p class="cifra" data-prueba-texto="0">1</p>
+        <p class="descripcion" data-prueba-texto="contratos en vigor">contrato en vigor</p>
+      </div>
+
+      <div class="tarjeta-resumen">
+        <h3>Pagos pendientes</h3>
+        <p class="cifra" data-prueba-texto="0">1</p>
+        <p class="descripcion" data-prueba-texto="pagos sin confirmar">pago sin confirmar</p>
+      </div>
+
+      <div class="tarjeta-resumen">
+        <h3>Incidencias abiertas</h3>
+        <p class="cifra" data-prueba-texto="0">1</p>
+        <p class="descripcion" data-prueba-texto="incidencias sin resolver">incidencia sin resolver</p>
+      </div>
+
+    </section>
+
+    <!-- 2.2 SOLICITUDES PENDIENTES -->
+    <section class="seccion-dashboard">
+      <div class="cabecera-seccion">
+        <h3>Solicitudes pendientes</h3>
+        <a href="solicitudes-propietario.html">Ver todas</a>
+      </div>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Solicitante</th>
+              <th>Inmueble</th>
+              <th>Fecha de entrada</th>
+              <th>Enviada el</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody data-prueba-vaciar="Todavía no has recibido ninguna solicitud.">
+            <tr>
+              <td>Laura Sánchez</td>
+              <td>Piso moderno reformado en Eixample</td>
+              <td>15/12/2026</td>
+              <td>28/11/2026</td>
+              <td><span class="insignia insignia-contorno">Pendiente</span></td>
+            </tr>
+            <tr>
+              <td>Pablo Ruiz</td>
+              <td>Ático luminoso con terraza en Salamanca</td>
+              <td>01/01/2027</td>
+              <td>26/11/2026</td>
+              <td><span class="insignia insignia-contorno">Pendiente</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.3 MIS INMUEBLES -->
+    <section class="seccion-dashboard">
+      <div class="cabecera-seccion">
+        <h3>Mis inmuebles</h3>
+        <a href="publicar-inmueble.html">+ Añadir inmueble</a>
+      </div>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Ciudad</th>
+              <th>Precio mensual</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-inmuebles-panel">
+            <tr>
+              <td>Ático luminoso con terraza en Salamanca</td>
+              <td>Madrid</td>
+              <td>1.650 €</td>
+              <td><span class="insignia insignia-contorno">Disponible</span></td>
+              <td><a href="detalle-inmueble.html?id=1">Ver</a><a href="editar-inmueble.html?id=1">Editar</a><a href="solicitudes-propietario.html">Solicitudes</a></td>
+            </tr>
+            <tr>
+              <td>Piso moderno reformado en Eixample</td>
+              <td>Barcelona</td>
+              <td>1.450 €</td>
+              <td><span class="insignia insignia-contorno">Disponible</span></td>
+              <td><a href="detalle-inmueble.html?id=2">Ver</a><a href="editar-inmueble.html?id=2">Editar</a><a href="solicitudes-propietario.html">Solicitudes</a></td>
+            </tr>
+            <tr>
+              <td>Apartamento céntrico junto a Ruzafa</td>
+              <td>Valencia</td>
+              <td>980 €</td>
+              <td><span class="insignia insignia-ok">Alquilado</span></td>
+              <td><a href="detalle-inmueble.html?id=3">Ver</a><a href="editar-inmueble.html?id=3">Editar</a></td>
+            </tr>
+            <tr>
+              <td>Vivienda exterior tranquila en Nervión</td>
+              <td>Sevilla</td>
+              <td>890 €</td>
+              <td><span class="insignia insignia-contorno">Disponible</span></td>
+              <td><a href="detalle-inmueble.html?id=4">Ver</a><a href="editar-inmueble.html?id=4">Editar</a><a href="solicitudes-propietario.html">Solicitudes</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.4 ÚLTIMOS PAGOS -->
+    <section class="seccion-dashboard">
+      <div class="cabecera-seccion">
+        <h3>Últimos pagos</h3>
+        <a href="pagos-propietario.html">Ver todos</a>
+      </div>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Inquilino</th>
+              <th>Inmueble</th>
+              <th>Importe</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody data-prueba-vaciar="Todavía no hay pagos.">
+            <tr>
+              <td>Lucía Fernández Gómez</td>
+              <td>Apartamento céntrico junto a Ruzafa</td>
+              <td>980 €</td>
+              <td>01/12/2026</td>
+              <td><span class="insignia insignia-contorno">Pendiente</span></td>
+            </tr>
+            <tr>
+              <td>Lucía Fernández Gómez</td>
+              <td>Apartamento céntrico junto a Ruzafa</td>
+              <td>980 €</td>
+              <td>01/11/2026</td>
+              <td><span class="insignia insignia-ok">Pagado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.5 ÚLTIMAS INCIDENCIAS -->
+    <section class="seccion-dashboard">
+      <div class="cabecera-seccion">
+        <h3>Últimas incidencias</h3>
+        <a href="incidencias-propietario.html">Ver todas</a>
+      </div>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Inmueble</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody data-prueba-vaciar="Todavía no hay incidencias.">
+            <tr>
+              <td>Goteo leve en grifo de cocina</td>
+              <td>Apartamento céntrico junto a Ruzafa</td>
+              <td><span class="insignia insignia-contorno">Media</span></td>
+              <td><span class="insignia insignia-contorno">Abierta</span></td>
+              <td>10/11/2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.6 MENSAJES RECIENTES -->
+    <section class="seccion-dashboard">
+      <div class="cabecera-seccion">
+        <h3>Mensajes recientes</h3>
+        <a href="mensajes-propietario.html">Ver todos</a>
+      </div>
+      <ul class="lista-mensajes" data-prueba-vaciar="Todavía no tienes mensajes.">
+        <li class="mensaje">
+          <div class="mensaje-cabecera">
+            <strong>Lucía Fernández Gómez</strong>
+            <span class="fecha-mensaje">01/11/2026</span>
+          </div>
+          <p>Hola Carlos, ya he subido el justificante del pago de noviembre.</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+
+  <!-- ==================== 3. PIE DE PÁGINA ==================== -->
+  <footer>
+    <div class="contenedor pie">
+      <a class="logo" href="index.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+      <p>© 2026 AlquiTech. Todos los derechos reservados.</p>
+      <nav>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <script src="../JS/scripts.js"></script>
+</body>
+</html>

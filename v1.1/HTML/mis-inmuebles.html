@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ====================================================================
+     MIS INMUEBLES (mis-inmuebles.html)
+
+     BLOQUES:
+     1. Cabecera (logo, menú, saludo y menú de perfil)
+     2. Contenido principal
+        2.1 Título y botón de añadir inmueble
+        2.2 Tabla de inmuebles
+        2.3 Mensaje de "no hay inmuebles"
+     3. Pie de página
+     ==================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlquiTech – Mis inmuebles</title>
+  <meta name="description" content="Listado de los inmuebles del propietario en AlquiTech, con su ciudad, precio y estado. Publica, consulta o edita cada inmueble.">
+  <link rel="icon" type="image/png" href="../IMG/favicon.png">
+  <link rel="apple-touch-icon" href="../IMG/apple-touch-icon.png">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+  <!-- ==================== 1. CABECERA ==================== -->
+  <header>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-propietario.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú -->
+      <nav>
+        <a href="dashboard-propietario.html">Inicio</a>
+        <a class="activo" href="mis-inmuebles.html">Mis inmuebles</a>
+        <a href="contratos-propietario.html">Contratos</a>
+        <a href="pagos-propietario.html">Pagos</a>
+        <a href="incidencias-propietario.html">Incidencias</a>
+        <a href="mensajes-propietario.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Carlos</strong></span>
+        <div class="menu-perfil" data-rol="propietario">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="CM" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">CM</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Carlos Mendoza Ruiz</strong>
+              <span id="submenu-email">propietario@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de propietario</span>
+            </div>
+            <a href="perfil-propietario.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. CONTENIDO PRINCIPAL ==================== -->
+  <main class="contenedor dashboard" id="mis-inmuebles">
+
+    <!-- 2.1 TÍTULO Y BOTÓN DE AÑADIR INMUEBLE -->
+    <div class="cabecera-pagina">
+      <h1>Mis inmuebles</h1>
+      <a class="boton boton-primario" href="publicar-inmueble.html">+ Añadir inmueble</a>
+    </div>
+
+    <!-- 2.2 TABLA DE INMUEBLES -->
+    <section class="seccion-dashboard" id="seccion-tabla-inmuebles">
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Título</th>
+              <th>Ciudad</th>
+              <th>Precio mensual</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla-inmuebles">
+
+            <!-- "Ver" lleva al detalle del inmueble -->
+            <tr>
+              <td><img class="miniatura-inmueble" src="../IMG/piso_salamanca.jpg" alt="Ático luminoso con terraza en Salamanca"></td>
+              <td>Ático luminoso con terraza en Salamanca</td>
+              <td>Madrid</td>
+              <td>1.650 €</td>
+              <td><span class="insignia insignia-contorno">Disponible</span></td>
+              <td><a href="detalle-inmueble.html?id=1">Ver</a><a href="editar-inmueble.html?id=1">Editar</a><a href="solicitudes-propietario.html">Solicitudes</a></td>
+            </tr>
+
+            <tr>
+              <td><img class="miniatura-inmueble" src="../IMG/piso_eixample.jpg" alt="Piso moderno reformado en Eixample"></td>
+              <td>Piso moderno reformado en Eixample</td>
+              <td>Barcelona</td>
+              <td>1.450 €</td>
+              <td><span class="insignia insignia-contorno">Disponible</span></td>
+              <td><a href="detalle-inmueble.html?id=2">Ver</a><a href="editar-inmueble.html?id=2">Editar</a><a href="solicitudes-propietario.html">Solicitudes</a></td>
+            </tr>
+
+            <tr>
+              <td><img class="miniatura-inmueble" src="../IMG/piso_ruzafa.jpg" alt="Apartamento céntrico junto a Ruzafa"></td>
+              <td>Apartamento céntrico junto a Ruzafa</td>
+              <td>Valencia</td>
+              <td>980 €</td>
+              <td><span class="insignia insignia-ok">Alquilado</span></td>
+              <td><a href="detalle-inmueble.html?id=3">Ver</a><a href="editar-inmueble.html?id=3">Editar</a></td>
+            </tr>
+
+            <tr>
+              <td><img class="miniatura-inmueble" src="../IMG/piso_nervion.jpg" alt="Vivienda exterior tranquila en Nervión"></td>
+              <td>Vivienda exterior tranquila en Nervión</td>
+              <td>Sevilla</td>
+              <td>890 €</td>
+              <td><span class="insignia insignia-contorno">Disponible</span></td>
+              <td><a href="detalle-inmueble.html?id=4">Ver</a><a href="editar-inmueble.html?id=4">Editar</a><a href="solicitudes-propietario.html">Solicitudes</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.3 MENSAJE DE "NO HAY INMUEBLES" -->
+    <p id="sin-inmuebles" class="sin-resultados" style="display:none;">
+      Todavía no has publicado ningún inmueble.
+    </p>
+
+  </main>
+
+
+  <!-- ==================== 3. PIE DE PÁGINA ==================== -->
+  <footer>
+    <div class="contenedor pie">
+      <a class="logo" href="index.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+      <p>© 2026 AlquiTech. Todos los derechos reservados.</p>
+      <nav>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <script src="../JS/scripts.js"></script>
+</body>
+</html>
