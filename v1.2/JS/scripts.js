@@ -4,7 +4,7 @@
    0. Conexión con la API (dirección, peticiones, usuario conectado y datos de prueba)
    1. Menú fijo que se encoge al hacer scroll
    2. Funciones para mostrar y quitar errores (las usan registro y login)
-   3. Funciones que comprueban los datos (nombre, correo, DNI, teléfono y números)
+   3. Funciones que comprueban los datos (nombre, correo, DNI o NIE, teléfono y números)
    4. Formulario de registro
    5. Formulario de login
    6. Paneles (dashboards)
@@ -319,10 +319,20 @@ function esEmailValido(texto) {
   return true;
 }
 
-// DNI: 8 números y la letra que les corresponde
+// DNI o NIE con la letra que les corresponde
 function esDniValido(texto) {
   if (texto.length !== 9) {
     return false;
+  }
+
+  // Si es un NIE, la letra del principio se cambia por un número y a partir de ahí se comprueba igual que un DNI
+  const primera = texto.charAt(0).toUpperCase();
+  if (primera === 'X') {
+    texto = '0' + texto.substring(1);
+  } else if (primera === 'Y') {
+    texto = '1' + texto.substring(1);
+  } else if (primera === 'Z') {
+    texto = '2' + texto.substring(1);
   }
 
   // Los 8 primeros caracteres tienen que ser números
@@ -491,14 +501,14 @@ function validarRegistro(evento) {
     }
   }
 
-  // --- DNI ---
+  // --- DNI o NIE ---
   if (dni.value.trim() === '') {
-    mostrarError('dni', 'error-dni', 'El DNI es obligatorio.');
+    mostrarError('dni', 'error-dni', 'El DNI o NIE es obligatorio.');
     if (primerError === null) {
       primerError = dni;
     }
   } else if (esDniValido(dni.value.trim()) === false) {
-    mostrarError('dni', 'error-dni', 'Escribe un DNI válido: 8 números y su letra, por ejemplo 12345678Z.');
+    mostrarError('dni', 'error-dni', 'Escribe un DNI o NIE válido con su letra, por ejemplo 12345678Z o X1234567L.');
     if (primerError === null) {
       primerError = dni;
     }
@@ -588,7 +598,7 @@ async function crearCuentaEnLaApi(nombre, apellidos, email, telefono, dni, contr
   } else if (detalle.indexOf('Duplicate entry') !== -1 && detalle.indexOf('email') !== -1) {
     mostrarMensajeFormulario('mensaje-registro', 'Ya existe una cuenta con ese correo electrónico.', 'error');
   } else if (detalle.indexOf('Duplicate entry') !== -1 && detalle.indexOf('dni') !== -1) {
-    mostrarMensajeFormulario('mensaje-registro', 'Ya existe una cuenta con ese DNI.', 'error');
+    mostrarMensajeFormulario('mensaje-registro', 'Ya existe una cuenta con ese DNI o NIE.', 'error');
   } else {
     mostrarMensajeFormulario('mensaje-registro', 'No se ha podido crear la cuenta. Inténtalo de nuevo más tarde.', 'error');
   }
