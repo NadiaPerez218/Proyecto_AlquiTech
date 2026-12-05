@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ====================================================================
+     PAGOS DEL INQUILINO (pagos-inquilino.html)
+
+     BLOQUES:
+     1. Cabecera (logo, menú, saludo y menú de perfil)
+     2. Contenido principal
+        2.1 Título
+        2.2 Tarjetas de resumen
+        2.3 Filtro por estado
+        2.4 Texto de resultados
+        2.5 Tabla de pagos
+        2.6 Mensaje de "sin pagos"
+     3. Pie de página
+     4. Acceso a las vistas de demo (provisional)
+     ==================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlquiTech – Pagos</title>
+  <meta name="description" content="Historial de pagos del alquiler del inquilino en AlquiTech, con filtro por estado y subida de justificantes.">
+  <link rel="icon" type="image/png" href="../IMG/favicon.png">
+  <link rel="apple-touch-icon" href="../IMG/apple-touch-icon.png">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+  <!-- ==================== 1. CABECERA ==================== -->
+  <header>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-inquilino.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú -->
+      <nav>
+        <a href="dashboard-inquilino.html">Inicio</a>
+        <a href="mi-contrato.html">Mi contrato</a>
+        <a class="activo" href="pagos-inquilino.html">Pagos</a>
+        <a href="incidencias-inquilino.html">Incidencias</a>
+        <a href="mensajes-inquilino.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Lucía</strong></span>
+        <div class="menu-perfil" data-rol="inquilino">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="LF" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">LF</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Lucía Fernández Gómez</strong>
+              <span id="submenu-email">inquilino@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de inquilino</span>
+            </div>
+            <a href="perfil-inquilino.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. CONTENIDO PRINCIPAL ==================== -->
+  <main class="contenedor dashboard" id="pagos-inquilino">
+
+    <!-- 2.1 TÍTULO -->
+    <h1>Pagos</h1>
+
+    <!-- 2.2 TARJETAS DE RESUMEN -->
+    <section class="resumen">
+
+      <div class="tarjeta-resumen">
+        <h3>Próximo pago</h3>
+        <p class="cifra">980 €</p>
+        <p class="descripcion">vence el 01/12/2026</p>
+      </div>
+
+      <div class="tarjeta-resumen">
+        <h3>Pagos realizados</h3>
+        <p class="cifra">1</p>
+        <p class="descripcion">renta de noviembre</p>
+      </div>
+
+      <div class="tarjeta-resumen">
+        <h3>Pagos pendientes</h3>
+        <p class="cifra">1</p>
+        <p class="descripcion">pago sin confirmar</p>
+      </div>
+
+      <div class="tarjeta-resumen">
+        <h3>Total pagado</h3>
+        <p class="cifra">980 €</p>
+        <p class="descripcion">desde el inicio del contrato</p>
+      </div>
+
+    </section>
+
+    <!-- 2.3 FILTRO POR ESTADO -->
+    <section class="filtros">
+
+      <div class="grupo-filtro">
+        <label for="filtro-estado-pago">Estado</label>
+        <select class="caja-texto" id="filtro-estado-pago">
+          <option value="">Todos</option>
+          <option value="pagado">Pagado</option>
+          <option value="pendiente">Pendiente</option>
+        </select>
+      </div>
+
+      <button type="button" class="boton boton-primario" id="boton-filtrar-pagos">Filtrar</button>
+      <button type="button" class="boton boton-secundario" id="boton-limpiar-pagos">Limpiar</button>
+
+    </section>
+
+    <!-- 2.4 TEXTO DE RESULTADOS -->
+    <p id="texto-resultados-pagos" class="texto-resultados">Mostrando 2 pagos</p>
+
+    <!-- 2.5 TABLA DE PAGOS -->
+    <section class="seccion-dashboard" id="seccion-tabla-pagos">
+      <div class="cabecera-seccion">
+        <h3>Historial de pagos</h3>
+      </div>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Importe</th>
+              <th>Vencimiento</th>
+              <th>Fecha de pago</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla-pagos">
+
+            <!-- Filas de pagos. Pendiente: el justificante necesita el backend -->
+            <tr data-estado="pagado">
+              <td>Renta noviembre 2026</td>
+              <td>980 €</td>
+              <td>01/11/2026</td>
+              <td>01/11/2026</td>
+              <td><span class="insignia insignia-ok">Pagado</span></td>
+              <td><a href="#">Ver justificante</a></td>
+            </tr>
+            <tr data-estado="pendiente">
+              <td>Renta diciembre 2026</td>
+              <td>980 €</td>
+              <td>01/12/2026</td>
+              <td class="vacio">-</td>
+              <td><span class="insignia insignia-contorno">Pendiente</span></td>
+              <td><a href="subir-justificante.html">Subir justificante</a></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.6 MENSAJE DE "SIN PAGOS" (se enseña desde el JavaScript) -->
+    <p id="sin-pagos" class="sin-resultados" style="display:none;">
+      No hay pagos con el estado seleccionado.
+    </p>
+
+  </main>
+
+
+  <!-- ==================== 3. PIE DE PÁGINA ==================== -->
+  <footer>
+    <div class="contenedor pie">
+      <a class="logo" href="index.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+      <p>© 2026 AlquiTech. Todos los derechos reservados.</p>
+      <nav>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <!-- ==================== 4. VISTAS DE DEMO (provisional) ==================== -->
+  <!-- Borrar este bloque cuando el login lleve a cada panel -->
+  <div class="demo">
+    <span>Vistas de demo:</span>
+    <a href="dashboard-propietario.html">Propietario</a>
+    <a href="dashboard-inquilino.html">Inquilino</a>
+  </div>
+
+  <script src="../JS/scripts.js"></script>
+</body>
+</html>
