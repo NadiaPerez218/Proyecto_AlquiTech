@@ -36,6 +36,7 @@ Cada versión vive en su propia carpeta, para conservar el historial de cómo ha
 | [`v0.9`](v0.9) | Preparación para el despliegue: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página. |
 | [`v1.0`](v1.0) | Versión para el despliegue: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
 | [`v1.1`](v1.1) | Primera conexión con el backend: el catálogo, el registro, el inicio de sesión y publicar inmueble usan la API de Render. Sesión del usuario en la cabecera, paneles vacíos para las cuentas nuevas y se quita la caja de demo. |
+| [`v1.2`](v1.2) | El registro acepta también el NIE (y por tanto el TIE) de las personas extranjeras, además del DNI, comprobando su letra de control. |
 
 ### Estructura de cada versión
 
@@ -51,14 +52,14 @@ vX.X/
 
 ---
 
-## Páginas de la versión actual (v1.1)
+## Páginas de la versión actual (v1.2)
 
-La v1.1 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" ya funcionan con la API. El resto de los paneles usan los datos de prueba de la base de datos: el propietario Carlos Mendoza Ruiz y la inquilina Lucía Fernández Gómez.
+La v1.2 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" ya funcionan con la API. El resto de los paneles usan los datos de prueba de la base de datos: el propietario Carlos Mendoza Ruiz y la inquilina Lucía Fernández Gómez.
 
 **Parte pública**
 
 - **Inicio** (`index.html`): presentación de AlquiTech, funcionalidades y roles.
-- **Registro** (`registro.html`): alta de propietario o inquilino con validación.
+- **Registro** (`registro.html`): alta de propietario o inquilino con validación (DNI o NIE).
 - **Iniciar sesión** (`login.html`): acceso con correo y contraseña.
 - **Inmuebles** (`inmuebles.html`): catálogo con filtros por ciudad y precio.
 - **Detalle de inmueble** (`detalle-inmueble.html`), nueva en la v0.2, con carrusel de fotos desde la v0.9.
@@ -98,7 +99,7 @@ La v1.1 tiene las mismas páginas que la v0.7, más la página de error `404.htm
 
 ## Tecnologías
 
-**Frontend (v1.1):** HTML5, CSS3 y JavaScript sin librerías. Se conecta con la API con `fetch`, y la sesión del usuario se guarda en el navegador con `localStorage`. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
+**Frontend (v1.2):** HTML5, CSS3 y JavaScript sin librerías. Se conecta con la API con `fetch`, y la sesión del usuario se guarda en el navegador con `localStorage`. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
 
 **Backend:** API REST con Node.js, Express y TypeScript, desplegada en Render, y base de datos MySQL en Aiven.
 
