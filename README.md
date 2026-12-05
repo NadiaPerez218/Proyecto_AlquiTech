@@ -4,7 +4,7 @@ Aplicación web para la gestión del alquiler de inmuebles entre **propietarios*
 
 Proyecto intermodular de 2 Aplicaciones Web (DAW) · Grupo 2 – AlquiTech.
 
-Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las versiones anteriores (`v0.0` a `v0.8`) se conservan en la rama `Producción`, donde se van subiendo los cambios conforme se desarrolla el proyecto.
+Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las versiones anteriores (`v0.0` a `v0.9`) se conservan en la rama `Producción`, donde se van subiendo los cambios conforme se desarrolla el proyecto.
 
 ---
 
@@ -18,20 +18,21 @@ Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las
 
 ---
 
-## Versión actual: v0.9
+## Versión actual: v1.0
 
-La carpeta [`v0.9`](v0.9) contiene el **frontend completo** de la web, preparado para el despliegue: parte pública, pantallas del propietario y del inquilino, solicitudes de alquiler con sistema de solvencia (scoring) en estrellas, páginas legales y de contacto, y perfil de usuario con menú en la cabecera y foto de perfil.
+La carpeta [`v1.0`](v1.0) contiene el **frontend completo** de la web, preparado para el despliegue: parte pública, pantallas del propietario y del inquilino, solicitudes de alquiler con sistema de solvencia (scoring) en estrellas, páginas legales y de contacto, y perfil de usuario con menú en la cabecera y foto de perfil.
 
 Respecto a la v0.7, incluye:
 - **v0.8**: las correcciones de la fase de testeo (la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil).
 - **v0.9**: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página.
+- **v1.0**: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) son los mismos que los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales.
 
 Solo falta la conexión con el backend.
 
 ### Estructura
 
 ```
-v0.9/
+v1.0/
 ├── HTML/    Páginas de la web
 ├── CSS/     Hoja de estilos
 ├── JS/      Scripts (menú, validación de formularios, filtros, carrusel y aviso)
@@ -88,6 +89,7 @@ Cada versión nueva se añade en su propia carpeta en la rama `Producción`. Cua
 | `v0.7` | Frontend completo: detalles de incidencia y contrato, editar inmueble, solicitudes de alquiler con solvencia en estrellas, ¿Cómo funciona?, páginas legales y contacto, recuperar contraseña, justificantes, confirmar pagos y perfil con menú y foto. |
 | `v0.8` | Correcciones de la fase de testeo: la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil. |
 | `v0.9` | Preparación para el despliegue: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página. |
+| `v1.0` | Versión para el despliegue: los datos de prueba coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
 
 ---
 
@@ -102,7 +104,7 @@ Cada versión nueva se añade en su propia carpeta en la rama `Producción`. Cua
 ## Cómo ver la web
 
 1. Descargar o clonar el repositorio.
-2. Abrir en el navegador el archivo `v0.9/HTML/index.html`. Lo mejor es abrir la carpeta `v0.9` con un servidor local (por ejemplo, Live Server de VS Code); con doble clic también funciona, salvo la página 404.
+2. Abrir en el navegador el archivo `v1.0/HTML/index.html`. Lo mejor es abrir la carpeta `v1.0` con un servidor local (por ejemplo, Live Server de VS Code); con doble clic también funciona, salvo la página 404.
 3. Para entrar a los paneles sin iniciar sesión, usar la caja "Vistas de demo" (abajo a la derecha).
 
 No hace falta instalar nada.
@@ -118,5 +120,6 @@ No hace falta instalar nada.
 - [x] Frontend completo: detalles, solicitudes con solvencia, páginas legales y contacto, perfil de usuario (v0.7)
 - [x] Fase de testeo del frontend: banco de pruebas y corrección de las incidencias encontradas (v0.8)
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
+- [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
 - [ ] Conexión con el backend y la base de datos
 - [ ] Despliegue
