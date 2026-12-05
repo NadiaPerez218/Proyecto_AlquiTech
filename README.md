@@ -35,6 +35,7 @@ Cada versión vive en su propia carpeta, para conservar el historial de cómo ha
 | [`v0.8`](v0.8) | Correcciones de la fase de testeo: la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil. |
 | [`v0.9`](v0.9) | Preparación para el despliegue: fotos nuevas de los pisos, carrusel de fotos en la ficha del inmueble, aviso de proyecto académico al entrar, icono de la pestaña, página de error 404 y descripción de cada página. |
 | [`v1.0`](v1.0) | Versión para el despliegue: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
+| [`v1.1`](v1.1) | Primera conexión con el backend: el catálogo, el registro, el inicio de sesión y publicar inmueble usan la API de Render. Sesión del usuario en la cabecera, paneles vacíos para las cuentas nuevas y se quita la caja de demo. |
 
 ### Estructura de cada versión
 
@@ -50,9 +51,9 @@ vX.X/
 
 ---
 
-## Páginas de la versión actual (v1.0)
+## Páginas de la versión actual (v1.1)
 
-La v1.0 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). Sus datos de prueba son los mismos que los de la base de datos: el propietario Carlos Mendoza Ruiz, la inquilina Lucía Fernández Gómez y los 4 pisos de Madrid, Barcelona, Valencia y Sevilla.
+La v1.1 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" ya funcionan con la API. El resto de los paneles usan los datos de prueba de la base de datos: el propietario Carlos Mendoza Ruiz y la inquilina Lucía Fernández Gómez.
 
 **Parte pública**
 
@@ -97,9 +98,9 @@ La v1.0 tiene las mismas páginas que la v0.7, más la página de error `404.htm
 
 ## Tecnologías
 
-**Frontend (v1.0):** HTML5, CSS3 y JavaScript sin librerías. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
+**Frontend (v1.1):** HTML5, CSS3 y JavaScript sin librerías. Se conecta con la API con `fetch`, y la sesión del usuario se guarda en el navegador con `localStorage`. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
 
-**Previstas para la siguiente fase:** base de datos MySQL, con autenticación segura.
+**Backend:** API REST con Node.js, Express y TypeScript, desplegada en Render, y base de datos MySQL en Aiven.
 
 ---
 
@@ -123,5 +124,6 @@ No hace falta instalar nada.
 - [x] Fase de testeo del frontend: banco de pruebas y corrección de las incidencias encontradas (v0.8)
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
 - [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
-- [ ] Conexión con el backend y la base de datos
+- [x] Conexión con el backend: catálogo, registro, inicio de sesión y publicar inmueble (v1.1)
+- [ ] Conexión con el backend del resto de pantallas
 - [ ] Despliegue
