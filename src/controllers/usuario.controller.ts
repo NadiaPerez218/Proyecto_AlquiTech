@@ -66,3 +66,36 @@ export const loginUsuario = async (req: Request, res: Response) => {
         res.status(500).json({ message: 'Error en el servidor al iniciar sesión', error: error.message });
     }
 };
+
+export const actualizarUsuario = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const { nombre, apellidos, email, telefono, dni, foto_perfil, password } = req.body;
+
+        let passwordHash = null;
+        if (password) {
+            passwordHash = await bcrypt.hash(password, 10);
+        }
+
+        const [result]: any = await pool.query(
+            `UPDATE usuarios
+             SET nombre = COALESCE(?, nombre),
+                 apellidos = COALESCE(?, apellidos),
+                 email = COALESCE(?, email),
+                 telefono = COALESCE(?, telefono),
+                 dni = COALESCE(?, dni),
+                 foto_perfil = COALESCE(?, foto_perfil),
+                 password = COALESCE(?, password)
+             WHERE id_usuario = ?`,
+            [nombre ?? null, apellidos ?? null, email ?? null, telefono ?? null, dni ?? null, foto_perfil ?? null, passwordHash, id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: 'Usuario no encontrado' });
+        }
+
+        res.json({ message: 'Perfil actualizado exitosamente' });
+    } catch (error: any) {
+        res.status(500).json({ message: 'Error al actualizar usuario', error: error.message });
+    }
+};
