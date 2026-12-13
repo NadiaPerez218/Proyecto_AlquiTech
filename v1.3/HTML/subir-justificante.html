@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ====================================================================
+     SUBIR JUSTIFICANTE (subir-justificante.html)
+
+     BLOQUES:
+     1. Cabecera (logo, menú, saludo y menú de perfil)
+     2. Formulario de subir justificante
+        2.1 Datos del recibo
+        2.2 Fecha y forma de pago
+        2.3 Archivo del justificante
+        2.4 Comentario
+        2.5 Botones
+     3. Pie de página
+     ==================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlquiTech – Subir justificante</title>
+  <meta name="description" content="Sube el justificante de pago de tu alquiler en AlquiTech para que el propietario lo confirme.">
+  <link rel="icon" type="image/png" href="../IMG/favicon.png">
+  <link rel="apple-touch-icon" href="../IMG/apple-touch-icon.png">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+  <!-- ==================== 1. CABECERA ==================== -->
+  <header>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-inquilino.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú -->
+      <nav>
+        <a href="dashboard-inquilino.html">Inicio</a>
+        <a href="mi-contrato.html">Mi contrato</a>
+        <a class="activo" href="pagos-inquilino.html">Pagos</a>
+        <a href="incidencias-inquilino.html">Incidencias</a>
+        <a href="mensajes-inquilino.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Lucía</strong></span>
+        <div class="menu-perfil" data-rol="inquilino">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="LF" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">LF</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Lucía Fernández Gómez</strong>
+              <span id="submenu-email">inquilino@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de inquilino</span>
+            </div>
+            <a href="perfil-inquilino.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. FORMULARIO DE SUBIR JUSTIFICANTE ==================== -->
+  <main class="pagina-formulario">
+
+    <section class="formulario-contenedor formulario-ancho">
+      <h1>Subir justificante</h1>
+      <p class="subtitulo">Envía el comprobante del pago para que el propietario lo confirme.</p>
+
+      <!-- Mensaje para las cuentas nuevas, que no tienen pagos -->
+      <p id="sin-recibos" class="sin-resultados" style="display:none;" data-prueba-mostrar>
+        No tienes ningún pago pendiente. <a href="pagos-inquilino.html">Volver a pagos</a>
+      </p>
+
+      <!-- 2.1 DATOS DEL RECIBO -->
+      <div class="resumen-recibo" data-prueba-ocultar>
+        <p class="dato-reserva"><span>Concepto</span> <strong>Renta diciembre 2026</strong></p>
+        <p class="dato-reserva"><span>Importe</span> <strong>980 €</strong></p>
+        <p class="dato-reserva"><span>Vencimiento</span> <strong>01/12/2026</strong></p>
+        <p class="dato-reserva"><span>Inmueble</span> <strong>Apartamento céntrico junto a Ruzafa, Valencia</strong></p>
+      </div>
+
+      <hr class="separador">
+
+      <!-- Validación con JavaScript -->
+      <form id="formulario-justificante" novalidate data-prueba-ocultar>
+
+        <!-- 2.2 FECHA Y FORMA DE PAGO -->
+        <div class="fila-dos">
+
+          <div class="grupo-campo">
+            <label for="fecha-pago">Fecha del pago</label>
+            <input class="caja-texto" type="date" id="fecha-pago" name="fecha-pago">
+            <span class="error" id="error-fecha-pago"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="metodo-pago">Forma de pago</label>
+            <select class="caja-texto" id="metodo-pago" name="metodo">
+              <option value="">Selecciona una opción</option>
+              <option value="transferencia">Transferencia bancaria</option>
+              <option value="bizum">Bizum</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="efectivo">Efectivo</option>
+            </select>
+            <span class="error" id="error-metodo-pago"></span>
+          </div>
+
+        </div>
+
+        <!-- 2.3 ARCHIVO DEL JUSTIFICANTE -->
+        <div class="grupo-campo">
+          <label for="archivo-justificante">Justificante (imagen o PDF)</label>
+          <input class="caja-texto caja-archivo" type="file" id="archivo-justificante" name="justificante" accept="image/*,application/pdf">
+          <span class="error" id="error-archivo-justificante"></span>
+        </div>
+
+        <!-- 2.4 COMENTARIO (opcional) -->
+        <div class="grupo-campo">
+          <label for="comentario-pago">Comentario para el propietario (opcional)</label>
+          <textarea class="caja-texto caja-area" id="comentario-pago" name="comentario" placeholder="Ejemplo: He hecho la transferencia desde la cuenta de mi pareja."></textarea>
+        </div>
+
+        <hr class="separador">
+
+        <!-- 2.5 BOTONES -->
+        <button type="submit" class="boton boton-primario boton-bloque">Enviar justificante</button>
+
+        <p class="enlace-acceso"><a href="pagos-inquilino.html">Cancelar</a></p>
+
+      </form>
+    </section>
+
+  </main>
+
+
+  <!-- ==================== 3. PIE DE PÁGINA ==================== -->
+  <footer>
+    <div class="contenedor pie">
+      <a class="logo" href="index.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+      <p>© 2026 AlquiTech. Todos los derechos reservados.</p>
+      <nav>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <script src="../JS/scripts.js"></script>
+</body>
+</html>
