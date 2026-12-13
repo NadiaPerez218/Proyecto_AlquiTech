@@ -37,6 +37,7 @@ Cada versión vive en su propia carpeta, para conservar el historial de cómo ha
 | [`v1.0`](v1.0) | Versión para el despliegue: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
 | [`v1.1`](v1.1) | Primera conexión con el backend: el catálogo, el registro, el inicio de sesión y publicar inmueble usan la API de Render. Sesión del usuario en la cabecera, paneles vacíos para las cuentas nuevas y se quita la caja de demo. |
 | [`v1.2`](v1.2) | El registro acepta también el NIE (y por tanto el TIE) de las personas extranjeras, además del DNI, comprobando su letra de control. |
+| [`v1.3`](v1.3) | La web ya usa 8 rutas nuevas de la API para editar inmuebles y el perfil y para gestionar las solicitudes y las incidencias. Si una ruta todavía no existe, esa parte sigue con los datos de prueba. |
 
 ### Estructura de cada versión
 
@@ -52,9 +53,9 @@ vX.X/
 
 ---
 
-## Páginas de la versión actual (v1.2)
+## Páginas de la versión actual (v1.3)
 
-La v1.2 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" ya funcionan con la API. El resto de los paneles usan los datos de prueba de la base de datos: el propietario Carlos Mendoza Ruiz y la inquilina Lucía Fernández Gómez.
+La v1.3 tiene las mismas páginas que la v0.7, más la página de error `404.html` (desde la v0.9). El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" ya funcionan con la API. Editar inmueble, Mi perfil, las solicitudes y las incidencias también la usan en cuanto sus rutas estén en el backend. El resto de los paneles usan los datos de prueba de la base de datos: el propietario Carlos Mendoza Ruiz y la inquilina Lucía Fernández Gómez.
 
 **Parte pública**
 
@@ -99,7 +100,7 @@ La v1.2 tiene las mismas páginas que la v0.7, más la página de error `404.htm
 
 ## Tecnologías
 
-**Frontend (v1.2):** HTML5, CSS3 y JavaScript sin librerías. Se conecta con la API con `fetch`, y la sesión del usuario se guarda en el navegador con `localStorage`. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
+**Frontend (v1.3):** HTML5, CSS3 y JavaScript sin librerías. Se conecta con la API con `fetch`, y la sesión del usuario se guarda en el navegador con `localStorage`. Tipografías Montserrat (títulos) y Lato (texto) de Google Fonts. La foto de perfil se guarda de momento en el navegador con `localStorage`, y el aviso de proyecto académico recuerda con `sessionStorage` que ya se ha visto. Las fotos de los pisos son de Unsplash (licencia gratuita).
 
 **Backend:** API REST con Node.js, Express y TypeScript, desplegada en Render, y base de datos MySQL en Aiven.
 
@@ -126,4 +127,5 @@ No hace falta instalar nada.
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
 - [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
 - [x] Conexión con el backend: catálogo, registro, inicio de sesión y publicar inmueble (v1.1)
+- [x] Frontend preparado para editar inmuebles y el perfil, solicitudes e incidencias con la API (v1.3)
 - [x] Despliegue
