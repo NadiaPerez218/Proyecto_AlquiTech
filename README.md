@@ -18,9 +18,9 @@ Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las
 
 ---
 
-## Versión actual: v1.2
+## Versión actual: v1.3
 
-La carpeta [`v1.2`](v1.2) contiene el **frontend completo** de la web, preparado para el despliegue: parte pública, pantallas del propietario y del inquilino, solicitudes de alquiler con sistema de solvencia (scoring) en estrellas, páginas legales y de contacto, y perfil de usuario con menú en la cabecera y foto de perfil.
+La carpeta [`v1.3`](v1.3) contiene el **frontend completo** de la web, preparado para el despliegue: parte pública, pantallas del propietario y del inquilino, solicitudes de alquiler con sistema de solvencia (scoring) en estrellas, páginas legales y de contacto, y perfil de usuario con menú en la cabecera y foto de perfil.
 
 Respecto a la v0.7, incluye:
 - **v0.8**: las correcciones de la fase de testeo (la validación del DNI comprueba la letra de control y la caja de demo ya no tapa contenido en el móvil).
@@ -28,13 +28,16 @@ Respecto a la v0.7, incluye:
 - **v1.0**: los datos de prueba (pisos, usuarios, contratos, pagos, incidencias y mensajes) son los mismos que los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales.
 - **v1.1**: primera conexión con el backend. El catálogo, el registro, el inicio de sesión, publicar inmueble y "Mis inmuebles" usan la API de Render. La sesión del usuario sale en la cabecera, las cuentas nuevas ven los paneles vacíos y se quita la caja de demo.
 - **v1.2**: el registro acepta también el NIE (y por tanto el TIE) de las personas extranjeras, además del DNI.
+- **v1.3**: la web usa 8 rutas nuevas de la API para editar inmuebles y el perfil y para gestionar las solicitudes y las incidencias. Si una ruta todavía no existe, esa parte sigue con los datos de prueba.
 
-El resto de los paneles (contratos, pagos, incidencias, solicitudes y mensajes) usan los datos de prueba de la base de datos.
+Contratos, pagos y mensajes usan los datos de prueba de la base de datos.
+
+La carpeta `v1.2` se mantiene de momento porque es la que publica Render. Cuando la web publicada use la `v1.3`, se borrará.
 
 ### Estructura
 
 ```
-v1.2/
+v1.3/
 ├── HTML/    Páginas de la web
 ├── CSS/     Hoja de estilos
 ├── JS/      Scripts (conexión con la API, menú, validación de formularios, filtros, carrusel y aviso)
@@ -94,6 +97,7 @@ Cada versión nueva se añade en su propia carpeta en la rama `Producción`. Cua
 | `v1.0` | Versión para el despliegue: los datos de prueba coinciden con los de la base de datos, los pisos alquilados no se pueden solicitar y los comentarios del código son más generales. |
 | `v1.1` | Primera conexión con el backend: el catálogo, el registro, el inicio de sesión y publicar inmueble usan la API de Render. Sesión del usuario en la cabecera, paneles vacíos para las cuentas nuevas y se quita la caja de demo. |
 | `v1.2` | El registro acepta también el NIE (y por tanto el TIE) de las personas extranjeras, además del DNI, comprobando su letra de control. |
+| `v1.3` | La web usa 8 rutas nuevas de la API para editar inmuebles y el perfil, y para gestionar las solicitudes y las incidencias. Si una ruta todavía no existe, esa parte sigue con los datos de prueba. |
 
 ---
 
@@ -108,7 +112,7 @@ Cada versión nueva se añade en su propia carpeta en la rama `Producción`. Cua
 ## Cómo ver la web
 
 1. Descargar o clonar el repositorio.
-2. Abrir en el navegador el archivo `v1.2/HTML/index.html`. Lo mejor es abrir la carpeta `v1.2` con un servidor local (por ejemplo, Live Server de VS Code); con doble clic también funciona, salvo la página 404.
+2. Abrir en el navegador el archivo `v1.3/HTML/index.html`. Lo mejor es abrir la carpeta `v1.3` con un servidor local (por ejemplo, Live Server de VS Code); con doble clic también funciona, salvo la página 404.
 3. Para entrar a los paneles, iniciar sesión con un usuario de prueba de la base de datos (propietario@alquitech.es o inquilino@alquitech.es) o crear una cuenta nueva desde "Registrarse".
 
 No hace falta instalar nada.
@@ -126,4 +130,5 @@ No hace falta instalar nada.
 - [x] Preparación del frontend para el despliegue: fotos y carrusel, aviso, favicon, página 404 y descripciones (v0.9)
 - [x] Datos del frontend iguales a los de la base de datos y comentarios más generales (v1.0)
 - [x] Conexión con el backend: catálogo, registro, inicio de sesión y publicar inmueble (v1.1)
+- [x] Frontend preparado para editar inmuebles y el perfil, solicitudes e incidencias con la API (v1.3)
 - [x] Despliegue
