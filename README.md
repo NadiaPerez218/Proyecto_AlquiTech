@@ -4,7 +4,7 @@ Aplicación web para la gestión del alquiler de inmuebles entre **propietarios*
 
 Proyecto intermodular de 2 Aplicaciones Web (DAW) · Grupo 2 – AlquiTech.
 
-Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las versiones anteriores (`v0.0` a `v1.1`) se conservan en la rama `Producción`, donde se van subiendo los cambios conforme se desarrolla el proyecto.
+Esta rama (`main`) contiene solo la **última versión revisada** de la web. Las versiones anteriores (`v0.0` a `v1.2`) se conservan en la rama `Producción`, donde se van subiendo los cambios conforme se desarrolla el proyecto.
 
 ---
 
@@ -31,8 +31,6 @@ Respecto a la v0.7, incluye:
 - **v1.3**: la web usa 8 rutas nuevas de la API para editar inmuebles y el perfil y para gestionar las solicitudes y las incidencias. Si una ruta todavía no existe, esa parte sigue con los datos de prueba.
 
 Contratos, pagos y mensajes usan los datos de prueba de la base de datos.
-
-La carpeta `v1.2` se mantiene de momento porque es la que publica Render. Cuando la web publicada use la `v1.3`, se borrará.
 
 ### Estructura
 
