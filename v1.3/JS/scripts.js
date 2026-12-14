@@ -95,6 +95,17 @@ function fechaDeLaApi(fecha) {
   return partes[2] + '/' + partes[1] + '/' + partes[0];
 }
 
+// Junta el nombre y los apellidos que manda la API en un solo texto
+function nombreCompleto(nombre, apellidos) {
+  if (!nombre) {
+    return '';
+  }
+  if (!apellidos) {
+    return nombre;
+  }
+  return nombre + ' ' + apellidos;
+}
+
 // Usuario que ha iniciado sesión
 const claveUsuario = 'alquitech-usuario';
 
@@ -1740,7 +1751,52 @@ async function pedirIncidenciasDeLaApi() {
   if (respuesta.ok === false || Array.isArray(respuesta.datos) === false) {
     return null;
   }
-  return respuesta.datos;
+
+  const incidencias = respuesta.datos;
+  for (let i = 0; i < incidencias.length; i++) {
+    await completarIncidencia(incidencias[i], usuario);
+  }
+  return incidencias;
+}
+
+// Lista de usuarios de la API (se pide una sola vez)
+let usuariosDeLaApi = null;
+
+// Busca el nombre completo de un usuario por su número
+async function buscarNombreDeUsuario(idUsuario) {
+  if (usuariosDeLaApi === null) {
+    const respuesta = await pedirApi('/api/usuarios');
+    if (respuesta.ok && Array.isArray(respuesta.datos)) {
+      usuariosDeLaApi = respuesta.datos;
+    } else {
+      usuariosDeLaApi = [];
+    }
+  }
+  for (let i = 0; i < usuariosDeLaApi.length; i++) {
+    if (usuariosDeLaApi[i].id_usuario === idUsuario) {
+      return nombreCompleto(usuariosDeLaApi[i].nombre, usuariosDeLaApi[i].apellidos);
+    }
+  }
+  return '';
+}
+
+// Añade a la incidencia los campos que usa la web: inmueble, inquilino y propietario
+async function completarIncidencia(incidencia, usuario) {
+  if (!incidencia.inmueble) {
+    incidencia.inmueble = incidencia.inmueble_titulo;
+  }
+  if (!incidencia.inquilino) {
+    incidencia.inquilino = nombreCompleto(incidencia.inquilino_nombre, incidencia.inquilino_apellidos);
+  }
+  if (!incidencia.propietario) {
+    if (incidencia.id_propietario === usuario.id_usuario) {
+      // El propietario es el usuario conectado
+      incidencia.propietario = nombreCompleto(usuario.nombre, usuario.apellidos);
+    } else {
+      // Si no, se busca en la lista de usuarios
+      incidencia.propietario = await buscarNombreDeUsuario(incidencia.id_propietario);
+    }
+  }
 }
 
 // Crea una celda con una insignia con su color
@@ -3301,6 +3357,27 @@ function crearDatoSolicitud(etiqueta, valor) {
   return parrafo;
 }
 
+// Añade a la solicitud los campos que usa la web: inmueble, precio, inquilino y ciudad
+function completarSolicitud(dato, inmuebles) {
+  if (!dato.inmueble) {
+    dato.inmueble = dato.inmueble_titulo;
+  }
+  if (!dato.precio) {
+    dato.precio = dato.inmueble_precio;
+  }
+  if (!dato.inquilino) {
+    dato.inquilino = nombreCompleto(dato.inquilino_nombre, dato.inquilino_apellidos);
+  }
+  if (!dato.ciudad) {
+    dato.ciudad = '';
+    for (let i = 0; i < inmuebles.length; i++) {
+      if (inmuebles[i].id_inmueble === dato.id_inmueble) {
+        dato.ciudad = inmuebles[i].ciudad;
+      }
+    }
+  }
+}
+
 // Crea una tarjeta de solicitud igual que las del HTML
 function crearTarjetaSolicitud(dato) {
   // El estado llega en minúsculas y la insignia lo enseña con mayúscula
@@ -3335,7 +3412,12 @@ function crearTarjetaSolicitud(dato) {
   // Datos de la solicitud
   const cuadricula = document.createElement('div');
   cuadricula.className = 'cuadricula-datos';
-  cuadricula.appendChild(crearDatoSolicitud('Inmueble', dato.inmueble + ', ' + dato.ciudad));
+  // El inmueble con su ciudad
+  let textoInmueble = dato.inmueble;
+  if (dato.ciudad) {
+    textoInmueble = dato.inmueble + ', ' + dato.ciudad;
+  }
+  cuadricula.appendChild(crearDatoSolicitud('Inmueble', textoInmueble));
   cuadricula.appendChild(crearDatoSolicitud('Enviada el', fechaDeLaApi(dato.creado_en)));
   cuadricula.appendChild(crearDatoSolicitud('Fecha de entrada', fechaDeLaApi(dato.fecha_entrada)));
   cuadricula.appendChild(crearDatoSolicitud('Duración', dato.duracion_meses + ' meses'));
@@ -3415,8 +3497,16 @@ async function cargarSolicitudesDeLaApi() {
     return;
   }
 
+  // La ciudad se busca en la lista de inmuebles
+  const respuestaInmuebles = await pedirApi('/api/inmuebles');
+  let inmuebles = [];
+  if (respuestaInmuebles.ok && Array.isArray(respuestaInmuebles.datos)) {
+    inmuebles = respuestaInmuebles.datos;
+  }
+
   listaSolicitudes.innerHTML = '';
   for (let i = 0; i < respuesta.datos.length; i++) {
+    completarSolicitud(respuesta.datos[i], inmuebles);
     const tarjeta = crearTarjetaSolicitud(respuesta.datos[i]);
     listaSolicitudes.appendChild(tarjeta);
     activarTarjetaSolicitud(tarjeta);

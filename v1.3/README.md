@@ -23,6 +23,13 @@ Los campos que envía y espera cada ruta están explicados en el documento "Ruta
 - La web lo detecta (la API responde 404 sin JSON) y esa página funciona con los datos de prueba, como en la v1.2, con los avisos "Pendiente".
 - Así se puede publicar esta versión antes de que estén todas las rutas, y cada parte empieza a usar la base de datos en cuanto su ruta exista, sin cambiar nada en la web.
 
+### Conexión con las rutas del backend (14/12/2026)
+- Las 8 rutas ya están hechas en la API y la web las usa.
+- La web adapta los nombres de los campos que devuelve la API:
+  - Incidencias: `inmueble_titulo` pasa a ser el inmueble, y `inquilino_nombre` + `inquilino_apellidos` el nombre del inquilino. El nombre del propietario se busca en la lista de usuarios (`GET /api/usuarios`).
+  - Solicitudes: `inmueble_titulo` pasa a ser el inmueble, `inmueble_precio` el precio (para las estrellas de solvencia), y `inquilino_nombre` + `inquilino_apellidos` el nombre del inquilino. La ciudad se busca en la lista de inmuebles (`GET /api/inmuebles`).
+- Probado en el navegador con la API publicada: listados y detalles de incidencias (propietario e inquilina) y solicitudes con sus estrellas.
+
 ### Otros cambios
 - La ficha, "Editar inmueble" y "Solicitar alquiler" juntan los datos de la API con las fotos y las características de los pisos de prueba.
 - Los mensajes de error de la API (`message`) se enseñan tal cual en los formularios.
@@ -36,7 +43,6 @@ Los campos que envía y espera cada ruta están explicados en el documento "Ruta
 - `HTML/editar-inmueble.html`, `HTML/solicitar-alquiler.html`, `HTML/nueva-incidencia.html`, `HTML/incidencias-inquilino.html`, `HTML/incidencias-propietario.html`, `HTML/detalle-incidencia-propietario.html`, `HTML/perfil-propietario.html` y `HTML/perfil-inquilino.html`
 
 ## Qué falta (necesita el backend)
-- Que estén hechas las 8 rutas de arriba en la API.
 - Contratos, pagos y mensajes siguen con datos de prueba.
 - Subir fotos de los pisos y de perfil, y los justificantes de pago (la API todavía no recibe archivos).
 
