@@ -31,11 +31,17 @@ export const crearIncidencia = async (req: Request, res: Response) => {
     try {
         let { referencia, id_inmueble, id_inquilino, id_propietario, titulo, categoria, prioridad, descripcion, foto, fecha_creacion } = req.body;
 
-        if (!id_propietario && id_inmueble) {
-            const [inmRows]: any = await pool.query('SELECT id_propietario FROM inmuebles WHERE id_inmueble = ?', [id_inmueble]);
-            if (inmRows.length > 0) {
-                id_propietario = inmRows[0].id_propietario;
+        // Si el frontend no envía inmueble/propietario, los buscamos en la tabla contratos del inquilino
+        if ((!id_inmueble || !id_propietario) && id_inquilino) {
+            const [contratos]: any = await pool.query(
+                'SELECT id_inmueble, id_propietario FROM contratos WHERE id_inquilino = ? ORDER BY id_contrato DESC LIMIT 1',
+                [id_inquilino]
+            );
+            if (contratos.length === 0) {
+                return res.status(400).json({ message: 'No tienes ningún contrato activo para abrir una incidencia.' });
             }
+            id_inmueble = id_inmueble || contratos[0].id_inmueble;
+            id_propietario = id_propietario || contratos[0].id_propietario;
         }
 
         if (!referencia) {
