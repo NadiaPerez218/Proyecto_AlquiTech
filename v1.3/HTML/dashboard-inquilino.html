@@ -67,7 +67,14 @@
   <!-- ==================== 2. CONTENIDO PRINCIPAL ==================== -->
   <main class="contenedor dashboard" id="dashboard-inquilino">
 
-    <h1>Panel del inquilino</h1>
+    <!-- Título y botón para ir al catálogo (el menú del inquilino no tiene "Inmuebles") -->
+    <div class="cabecera-pagina">
+      <h1>Panel del inquilino</h1>
+      <a class="boton boton-primario" href="inmuebles.html">Buscar piso</a>
+    </div>
+
+    <!-- Avisos del estado de las solicitudes (los rellena el JavaScript con los datos de la API) -->
+    <div id="avisos-solicitudes" aria-live="polite"></div>
 
     <!-- 2.1 TARJETAS DE RESUMEN -->
     <section class="resumen">

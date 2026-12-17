@@ -27,7 +27,8 @@
 <body>
 
   <!-- ==================== 1. CABECERA ==================== -->
-  <header>
+  <!-- Cabecera pública: se ve si no hay sesión -->
+  <header id="cabecera-publica">
     <div class="contenedor cabecera">
 
       <!-- Logo -->
@@ -45,6 +46,42 @@
       <div class="acceso">
         <a class="boton boton-contorno" href="login.html">Iniciar sesión</a>
         <a class="boton boton-blanco" href="registro.html">Registrarse</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Cabecera del inquilino: solo se ve si ha iniciado sesión un inquilino (la enseña el JavaScript) -->
+  <header id="cabecera-inquilino" hidden>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-inquilino.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú -->
+      <nav>
+        <a href="dashboard-inquilino.html">Inicio</a>
+        <a href="mi-contrato.html">Mi contrato</a>
+        <a href="pagos-inquilino.html">Pagos</a>
+        <a href="incidencias-inquilino.html">Incidencias</a>
+        <a href="mensajes-inquilino.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Lucía</strong></span>
+        <div class="menu-perfil" data-rol="inquilino">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="LF" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">LF</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Lucía Fernández Gómez</strong>
+              <span id="submenu-email">inquilino@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de inquilino</span>
+            </div>
+            <a href="perfil-inquilino.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
       </div>
 
     </div>
