@@ -390,7 +390,9 @@ header nav a.activo {
 
 /* Opciones del submenú */
 .submenu-perfil a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 12px 20px;
   font-size: 1rem;
   color: #17252A;
@@ -407,6 +409,24 @@ header nav a.activo {
 .submenu-perfil .cerrar-sesion {
   border-top: 1px solid #CFF3EA;
   color: #B3261E;
+}
+
+/* Iconos del submenú: el dibujo es una máscara y se pinta con el color del texto */
+/* "Mi perfil": una persona */
+.submenu-perfil a::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* "Cerrar sesión": una puerta con una flecha de salida */
+.submenu-perfil .cerrar-sesion::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E");
 }
 
 /* --- Header encogido --- */
@@ -2039,6 +2059,59 @@ fieldset.grupo-campo {
 
 .escala-solvencia .nivel-actual strong {
   color: #17504E;
+}
+
+/* --- Avisos de las solicitudes en el panel del inquilino --- */
+.aviso-solicitud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* El último aviso deja el mismo espacio que el título del panel */
+.aviso-solicitud:last-child {
+  margin-bottom: 28px;
+}
+
+.aviso-solicitud p {
+  margin: 0;
+  flex: 1 1 300px;
+}
+
+/* Pendiente y aceptada: colores de los mensajes de información */
+.aviso-solicitud-info {
+  background-color: #F2FBF8;
+  border: 1px solid #CFF3EA;
+  color: #2B7A78;
+}
+
+/* Rechazada: colores de los mensajes de error */
+.aviso-solicitud-rechazada {
+  background-color: #FBE9E7;
+  border: 1px solid #F3C5BF;
+  color: #B3261E;
+}
+
+/* "Entendido": solo letras, sin fondo ni borde, del color del aviso */
+.boton-entendido {
+  margin-left: auto;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.boton-entendido:hover {
+  text-decoration: underline;
 }
 
 

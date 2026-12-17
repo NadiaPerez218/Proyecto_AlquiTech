@@ -29,6 +29,7 @@
    25. Menú de perfil de la cabecera (propietario e inquilino)
    26. Foto de perfil (guardarla en el navegador y enseñarla en la cabecera)
    27. Aviso de proyecto académico (ventana al entrar, una vez por sesión)
+   28. Avisos de las solicitudes (panel del inquilino)
    ===================================================================== */
 
 
@@ -121,6 +122,28 @@ function guardarUsuario(usuario) {
 function usuarioConectado() {
   try {
     return JSON.parse(localStorage.getItem(claveUsuario));
+  } catch (error) {
+    return null;
+  }
+}
+
+// Piso que se quería solicitar antes de iniciar sesión (solo dura mientras la pestaña está abierta)
+const clavePisoParaVolver = 'alquitech-volver';
+
+function guardarPisoParaVolver(pagina) {
+  try {
+    sessionStorage.setItem(clavePisoParaVolver, pagina);
+  } catch (error) {
+    // Si el navegador no deja guardar, se irá al panel como siempre
+  }
+}
+
+// Devuelve la página guardada (o null) y la borra para que solo se use una vez
+function sacarPisoParaVolver() {
+  try {
+    const pagina = sessionStorage.getItem(clavePisoParaVolver);
+    sessionStorage.removeItem(clavePisoParaVolver);
+    return pagina;
   } catch (error) {
     return null;
   }
@@ -259,6 +282,41 @@ function irAlPanelSiHaySesion() {
 
 irAlPanelSiHaySesion();
 
+// El catálogo y la ficha tienen varias cabeceras: la pública, la del inquilino y (en la ficha) la del propietario
+// Se enseña la que toca según quién haya entrado y se quitan las demás
+function ponerCabeceraSegunElUsuario() {
+  const cabeceraPublica = document.getElementById('cabecera-publica');
+
+  // Solo en las páginas que tienen varias cabeceras
+  if (cabeceraPublica === null) {
+    return;
+  }
+
+  const cabeceraInquilino = document.getElementById('cabecera-inquilino');
+  const cabeceraPropietario = document.getElementById('cabecera-propietario');
+  const usuario = usuarioConectado();
+
+  // Sin sesión se ve la pública
+  let cabeceraQueSeVe = cabeceraPublica;
+  if (usuario !== null && usuario.id_rol === 2 && cabeceraInquilino !== null) {
+    cabeceraQueSeVe = cabeceraInquilino;
+  } else if (usuario !== null && usuario.id_rol === 1 && cabeceraPropietario !== null) {
+    cabeceraQueSeVe = cabeceraPropietario;
+  }
+
+  // Las demás se quitan de la página (las privadas repiten los id del menú de perfil)
+  const cabeceras = [cabeceraPublica, cabeceraInquilino, cabeceraPropietario];
+  for (let i = 0; i < cabeceras.length; i++) {
+    if (cabeceras[i] !== null && cabeceras[i] !== cabeceraQueSeVe) {
+      cabeceras[i].remove();
+    }
+  }
+
+  cabeceraQueSeVe.hidden = false;
+}
+
+ponerCabeceraSegunElUsuario();
+
 
 /* =====================================================================
    1. MENÚ FIJO QUE SE ENCOGE AL HACER SCROLL
@@ -266,7 +324,8 @@ irAlPanelSiHaySesion();
 
 // Cuando bajamos más de 80 px el header se encoge
 function controlarMenu() {
-  const cabecera = document.querySelector('header');
+  // La cabecera que se ve (en el catálogo y en la ficha hay una escondida)
+  const cabecera = document.querySelector('header:not([hidden])');
 
   if (window.scrollY > 80) {
     cabecera.classList.add('reducido');
@@ -724,8 +783,14 @@ async function iniciarSesionEnLaApi(email, contrasena) {
   if (respuesta.ok && respuesta.datos && respuesta.datos.usuario) {
     const usuario = respuesta.datos.usuario;
     guardarUsuario(usuario);
+
+    // Si venía de "Solicitar alquiler", una inquilina vuelve al formulario de ese piso
+    const pisoParaVolver = sacarPisoParaVolver();
+
     if (usuario.id_rol === 1) {
       window.location.href = 'dashboard-propietario.html';
+    } else if (usuario.id_rol === 2 && pisoParaVolver !== null) {
+      window.location.href = pisoParaVolver;
     } else if (usuario.id_rol === 2) {
       window.location.href = 'dashboard-inquilino.html';
     } else {
@@ -1206,6 +1271,16 @@ function iniciarCarrusel(fotos) {
 async function mostrarDetalle() {
   const parametros = new URLSearchParams(window.location.search);
   const id = parseInt(parametros.get('id'));
+
+  // Si entra un propietario, el enlace de arriba vuelve a "Mis inmuebles"
+  const usuario = usuarioConectado();
+  const esPropietario = usuario !== null && usuario.id_rol === 1;
+  if (esPropietario) {
+    const enlaceVolver = document.getElementById('detalle-volver');
+    enlaceVolver.href = 'mis-inmuebles.html';
+    enlaceVolver.textContent = '← Volver a Mis inmuebles';
+  }
+
   const inmueble = await buscarInmuebleCompleto(id);
 
   // Si no existe: se esconde el contenido y se enseña el mensaje
@@ -1232,8 +1307,25 @@ async function mostrarDetalle() {
   document.getElementById('detalle-fianza').textContent = inmueble.fianza + ' €';
   document.getElementById('detalle-disponibilidad').textContent = inmueble.disponibilidad;
 
-  // Enlace de "Solicitar alquiler"
-  document.getElementById('detalle-solicitar').href = 'solicitar-alquiler.html?id=' + inmueble.id;
+  // Enlace de "Solicitar alquiler": sin sesión se queda en login.html (el enlace del HTML)
+  const paginaSolicitud = 'solicitar-alquiler.html?id=' + inmueble.id;
+  if (usuarioConectado() !== null) {
+    document.getElementById('detalle-solicitar').href = paginaSolicitud;
+  } else {
+    // Se recuerda el piso para volver a él después de iniciar sesión
+    document.getElementById('detalle-solicitar').addEventListener('click', function () {
+      guardarPisoParaVolver(paginaSolicitud);
+    });
+  }
+
+  // El propietario no solicita ni se registra: en su lugar ve "Editar inmueble"
+  if (esPropietario) {
+    document.getElementById('detalle-solicitar').hidden = true;
+    document.getElementById('detalle-registro').hidden = true;
+    const botonEditar = document.getElementById('detalle-editar');
+    botonEditar.href = 'editar-inmueble.html?id=' + inmueble.id;
+    botonEditar.hidden = false;
+  }
 
   // Si el inmueble ya está alquilado no se puede solicitar
   if (inmueble.estado === 'alquilado') {
@@ -4279,4 +4371,106 @@ function mostrarAviso() {
 // Al cargar cualquier página
 if (!avisoYaVisto()) {
   mostrarAviso();
+}
+
+
+/* =====================================================================
+   28. AVISOS DE LAS SOLICITUDES (PANEL DEL INQUILINO)
+   ===================================================================== */
+
+// Caja donde se ponen los avisos (solo existe en el panel del inquilino)
+const cajaAvisosSolicitudes = document.getElementById('avisos-solicitudes');
+
+// Nombre con el que se guarda en el navegador que un aviso ya se ha cerrado
+function claveAvisoCerrado(idUsuario, idSolicitud) {
+  return 'alquitech-aviso-solicitud-' + idUsuario + '-' + idSolicitud;
+}
+
+// Devuelve true si la persona ya pulsó "Entendido" en ese aviso
+function avisoSolicitudCerrado(clave) {
+  try {
+    return localStorage.getItem(clave) === 'si';
+  } catch (error) {
+    return false;
+  }
+}
+
+// Guarda que el aviso se ha cerrado para que no vuelva a salir
+function guardarAvisoSolicitudCerrado(clave) {
+  try {
+    localStorage.setItem(clave, 'si');
+  } catch (error) {
+    // Si el navegador no deja guardar, el aviso volverá a salir al recargar
+  }
+}
+
+// Crea el aviso de una solicitud según su estado
+function crearAvisoSolicitud(solicitud, usuario) {
+  const titulo = '«' + solicitud.inmueble_titulo + '»';
+
+  const aviso = document.createElement('div');
+  aviso.className = 'aviso-solicitud aviso-solicitud-info';
+
+  const texto = document.createElement('p');
+  aviso.appendChild(texto);
+
+  // Pendiente: sale siempre, sin "Entendido", hasta que el propietario responda
+  if (solicitud.estado === 'pendiente') {
+    texto.textContent = 'Tu solicitud para ' + titulo + ' se ha enviado y el propietario ya la ha recibido. Te avisaremos aquí cuando la responda.';
+    return aviso;
+  }
+
+  if (solicitud.estado === 'aceptada') {
+    texto.textContent = '¡Buenas noticias! Han aceptado tu solicitud para ' + titulo + '. El propietario se pondrá en contacto contigo para firmar el contrato.';
+  } else {
+    aviso.className = 'aviso-solicitud aviso-solicitud-rechazada';
+    texto.textContent = 'El propietario ha rechazado tu solicitud para ' + titulo + '. Puedes buscar otros pisos en el catálogo.';
+  }
+
+  // Aceptada o rechazada: "Entendido" la cierra para siempre
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'boton-entendido';
+  boton.textContent = 'Entendido';
+  boton.addEventListener('click', function () {
+    guardarAvisoSolicitudCerrado(claveAvisoCerrado(usuario.id_usuario, solicitud.id_solicitud));
+    aviso.remove();
+  });
+  aviso.appendChild(boton);
+
+  return aviso;
+}
+
+// Pide las solicitudes a la API y pone un aviso por cada una del inquilino
+async function cargarAvisosSolicitudes() {
+  const usuario = usuarioConectado();
+  if (usuario === null || usuario.id_rol !== 2) {
+    return;
+  }
+
+  // Sin filtro, la API devuelve todas: nos quedamos con las de este inquilino
+  const respuesta = await pedirApi('/api/solicitudes');
+  if (!respuesta.ok || !Array.isArray(respuesta.datos)) {
+    return;
+  }
+
+  for (let i = 0; i < respuesta.datos.length; i++) {
+    const solicitud = respuesta.datos[i];
+
+    if (solicitud.id_inquilino !== usuario.id_usuario) {
+      continue;
+    }
+
+    // Si ya pulsó "Entendido" en este aviso, no se vuelve a enseñar
+    if (solicitud.estado !== 'pendiente' && avisoSolicitudCerrado(claveAvisoCerrado(usuario.id_usuario, solicitud.id_solicitud))) {
+      continue;
+    }
+
+    cajaAvisosSolicitudes.appendChild(crearAvisoSolicitud(solicitud, usuario));
+  }
+}
+
+// Solo en el panel del inquilino
+if (cajaAvisosSolicitudes) {
+  cargarAvisosSolicitudes();
 }

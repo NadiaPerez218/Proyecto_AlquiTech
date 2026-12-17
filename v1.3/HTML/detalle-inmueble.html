@@ -28,7 +28,8 @@
 <body>
 
   <!-- ==================== 1. CABECERA ==================== -->
-  <header>
+  <!-- Cabecera pública: se ve si no hay sesión -->
+  <header id="cabecera-publica">
     <div class="contenedor cabecera">
 
       <!-- Logo -->
@@ -51,12 +52,86 @@
     </div>
   </header>
 
+  <!-- Cabecera del inquilino: solo se ve si ha iniciado sesión un inquilino (la enseña el JavaScript) -->
+  <header id="cabecera-inquilino" hidden>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-inquilino.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú -->
+      <nav>
+        <a href="dashboard-inquilino.html">Inicio</a>
+        <a href="mi-contrato.html">Mi contrato</a>
+        <a href="pagos-inquilino.html">Pagos</a>
+        <a href="incidencias-inquilino.html">Incidencias</a>
+        <a href="mensajes-inquilino.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Lucía</strong></span>
+        <div class="menu-perfil" data-rol="inquilino">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="LF" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">LF</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Lucía Fernández Gómez</strong>
+              <span id="submenu-email">inquilino@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de inquilino</span>
+            </div>
+            <a href="perfil-inquilino.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Cabecera del propietario: solo se ve si ha iniciado sesión un propietario (la enseña el JavaScript) -->
+  <header id="cabecera-propietario" hidden>
+    <div class="contenedor cabecera">
+
+      <!-- Logo -->
+      <a class="logo" href="dashboard-propietario.html"><img src="../IMG/alquitech-logo.png" alt="AlquiTech"></a>
+
+      <!-- Menú (se marca "Mis inmuebles" porque se llega desde ahí) -->
+      <nav>
+        <a href="dashboard-propietario.html">Inicio</a>
+        <a class="activo" href="mis-inmuebles.html">Mis inmuebles</a>
+        <a href="contratos-propietario.html">Contratos</a>
+        <a href="pagos-propietario.html">Pagos</a>
+        <a href="incidencias-propietario.html">Incidencias</a>
+        <a href="mensajes-propietario.html">Mensajes</a>
+      </nav>
+
+      <!-- Saludo y menú de perfil -->
+      <div class="acceso">
+        <span class="saludo">Hola, <strong id="nombre-usuario">Carlos</strong></span>
+        <div class="menu-perfil" data-rol="propietario">
+          <button type="button" class="boton-perfil" id="boton-perfil" data-iniciales="CM" aria-expanded="false" aria-controls="submenu-perfil" aria-label="Menú de perfil" title="Menú de perfil">CM</button>
+          <div class="submenu-perfil" id="submenu-perfil" hidden>
+            <div class="datos-perfil">
+              <strong id="submenu-nombre">Carlos Mendoza Ruiz</strong>
+              <span id="submenu-email">propietario@alquitech.es</span>
+              <span class="insignia insignia-contorno">Cuenta de propietario</span>
+            </div>
+            <a href="perfil-propietario.html">Mi perfil</a>
+            <a class="cerrar-sesion" href="index.html">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
 
   <!-- ==================== 2. CONTENIDO PRINCIPAL ==================== -->
   <main class="contenedor detalle" id="detalle-inmueble">
 
     <!-- 2.1 ENLACE PARA VOLVER AL CATÁLOGO -->
-    <a class="enlace-volver" href="inmuebles.html">← Volver al catálogo</a>
+    <!-- Si entra un propietario, el JavaScript lo cambia por "Volver a Mis inmuebles" -->
+    <a class="enlace-volver" id="detalle-volver" href="inmuebles.html">← Volver al catálogo</a>
 
     <!-- Todo este bloque se esconde si el inmueble no existe -->
     <div id="detalle-contenido">
@@ -104,6 +179,8 @@
           <!-- El JavaScript pone en el enlace el número del inmueble -->
           <a id="detalle-solicitar" href="login.html" class="boton boton-primario boton-bloque">Solicitar alquiler</a>
           <p class="enlace-acceso" id="detalle-registro">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+          <!-- Solo para el propietario: el JavaScript pone el número del inmueble y lo enseña -->
+          <a id="detalle-editar" href="mis-inmuebles.html" class="boton boton-primario boton-bloque" hidden>Editar inmueble</a>
           <p class="aviso-alquilado" id="detalle-alquilado" hidden>Este inmueble ya está alquilado y no admite solicitudes.</p>
         </aside>
 
